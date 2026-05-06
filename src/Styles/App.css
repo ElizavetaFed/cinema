@@ -1,0 +1,392 @@
+/* App.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background-color: #0a0a0a;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+}
+
+/* Список фильмов - адаптивная сетка */
+.films-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 2rem 1.5rem;
+  padding: 2rem;
+  list-style: none;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.films-element {
+  transition: transform 0.2s ease;
+  width: 100%;
+}
+
+/* Адаптивность для разных экранов */
+@media (min-width: 768px) {
+  .films-list {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .films-list {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .films-list {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 20px;
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid rgba(245, 197, 24, 0.2);
+  border-top: 4px solid #f5c518;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-container p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 16px;
+}
+
+/* Контейнер ошибки */
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 20px;
+  text-align: center;
+  padding: 20px;
+}
+
+.error-message {
+  background: rgba(255, 0, 0, 0.15);
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  padding: 15px 25px;
+  border-radius: 12px;
+  color: #ff6b6b;
+  font-size: 16px;
+}
+
+.retry-btn {
+  background: linear-gradient(135deg, #f5c518, #caa100);
+  color: #000;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.retry-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(245, 197, 24, 0.3);
+}
+/* ========================================
+   БЛОК ФИЛЬТРАЦИИ
+   ======================================== */
+
+.filters-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 15px;
+  margin: 0px 20px 0px 20px;
+  padding: 15px 25px;
+
+  border-radius: 60px;
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Стили для селектов */
+.filter-select {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(245, 197, 24, 0.3);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 40px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  outline: none;
+  backdrop-filter: blur(5px);
+}
+
+.filter-select:hover {
+  background: rgba(245, 197, 24, 0.2);
+  border-color: #f5c518;
+  transform: translateY(-2px);
+}
+
+.filter-select:focus {
+  border-color: #f5c518;
+  box-shadow: 0 0 8px rgba(245, 197, 24, 0.3);
+}
+
+/* Стили для опций внутри селекта */
+.filter-select option {
+  background: rgb(40, 40, 40);
+  color: #fff;
+}
+
+/* Кнопка сброса фильтров */
+.filter-reset {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  padding: 10px 24px;
+  border-radius: 40px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.filter-reset:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #f5c518;
+  transform: translateY(-2px);
+}
+
+/* Счетчик найденных фильмов */
+.films-count {
+  background: rgba(245, 197, 24, 0.15);
+  border: 1px solid rgba(245, 197, 24, 0.3);
+  padding: 8px 18px;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #f5c518;
+  letter-spacing: 0.5px;
+}
+
+/* ========================================
+   СООБЩЕНИЕ "НИЧЕГО НЕ НАЙДЕНО"
+   ======================================== */
+
+.no-results {
+  text-align: center;
+  padding: 80px 20px;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 30px;
+  margin: 20px;
+}
+
+.no-results p {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.no-results button {
+  background: linear-gradient(135deg, #f5c518, #caa100);
+  color: #000;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 40px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.no-results button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(245, 197, 24, 0.4);
+}
+
+/* ========================================
+   АДАПТИВ ДЛЯ МОБИЛЬНЫХ (фильтры)
+   ======================================== */
+
+@media (max-width: 768px) {
+  .filters-container {
+    border-radius: 25px;
+    margin: 15px 15px 20px 15px;
+    padding: 12px 18px;
+    gap: 10px;
+  }
+
+  .filter-select {
+    padding: 8px 16px;
+    font-size: 12px;
+    flex: 1;
+    min-width: 100px;
+  }
+
+  .filter-reset {
+    padding: 8px 18px;
+    font-size: 12px;
+  }
+
+  .films-count {
+    padding: 6px 14px;
+    font-size: 12px;
+  }
+
+  .no-results {
+    padding: 50px 15px;
+    margin: 15px;
+  }
+
+  .no-results p {
+    font-size: 16px;
+  }
+
+  .no-results button {
+    padding: 10px 24px;
+    font-size: 14px;
+  }
+}
+/* ========================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ APP
+   ======================================== */
+
+/* Телефоны (до 768px) */
+@media (max-width: 768px) {
+  .main {
+    padding: 0;
+  }
+
+  .films-list {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .filters-container {
+    margin: 10px 12px 15px 12px;
+    padding: 10px 15px;
+    gap: 8px;
+    border-radius: 30px;
+  }
+
+  .filter-select {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+
+  .filter-reset {
+    padding: 6px 14px;
+    font-size: 11px;
+  }
+
+  .films-count {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  .no-results {
+    padding: 40px 15px;
+    margin: 15px;
+  }
+
+  .no-results p {
+    font-size: 16px;
+  }
+
+  .no-results button {
+    padding: 8px 20px;
+    font-size: 14px;
+  }
+
+  .loading-container {
+    min-height: 300px;
+  }
+
+  .spinner {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Очень маленькие телефоны (до 480px) */
+@media (max-width: 480px) {
+  .films-list {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 0.8rem;
+    padding: 0.8rem;
+  }
+
+  .filters-container {
+    flex-wrap: wrap;
+    border-radius: 20px;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .filter-select {
+    flex: 1;
+    min-width: 100px;
+    text-align: center;
+  }
+
+  .filter-reset {
+    width: 100%;
+    text-align: center;
+  }
+
+  .films-count {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Альбомная ориентация */
+@media (max-width: 768px) and (orientation: landscape) {
+  .films-list {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 0.8rem;
+  }
+}

@@ -1,0 +1,219 @@
+/* MovieInfo.css */
+.movie-info {
+  position: relative;
+  min-height: 500px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 4rem 2rem;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.movie-info::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to top,
+    #0a0a0a 0%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+  z-index: 1;
+}
+
+.movie-info__stats {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.movie-info__rate {
+  background: #f5c518;
+  color: #000000;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  backdrop-filter: blur(0); /* Без размытия для рейтинга */
+}
+
+.movie-info__author,
+.movie-info__genre {
+  color: #ffffff;
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.15); /* Полупрозрачный фон */
+  border-radius: 20px;
+  backdrop-filter: blur(8px); /* РАЗМЫТИЕ ФОНА как на продюссере */
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.movie-info__content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  width: 100%;
+}
+
+.movie-info__title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  color: #ffffff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  word-wrap: break-word; /* Перенос длинных названий */
+  line-height: 1.2;
+}
+
+.movie-info__text {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #ffffff;
+  margin-bottom: 2rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  max-width: 600px;
+  word-wrap: break-word;
+  background: rgba(255, 255, 255, 0.1); /* Полупрозрачный фон для читаемости */
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+
+  backdrop-filter: blur(3px); /* Легкое размытие фона */
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.movie-info__buttons {
+  position: relative;
+  z-index: 2;
+}
+
+.movie-info__buy-btn {
+  background: #f5c518;
+  color: #000000;
+  border: none;
+  padding: 1rem 2.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px rgba(245, 197, 24, 0.3);
+}
+
+.movie-info__buy-btn:hover {
+  background: #ffd700;
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(245, 197, 24, 0.5);
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+  .movie-info {
+    padding: 2rem 1rem;
+    min-height: 400px;
+  }
+
+  .movie-info__title {
+    font-size: 2.5rem;
+  }
+
+  .movie-info__text {
+    font-size: 1rem;
+    padding: 0.8rem 1rem;
+  }
+
+  .movie-info__stats {
+    gap: 0.5rem;
+  }
+
+  .movie-info__rate,
+  .movie-info__author,
+  .movie-info__genre {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
+}
+/* ========================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ MOVIE INFO
+   ======================================== */
+
+/* Телефоны (до 768px) */
+@media (max-width: 768px) {
+  .movie-info {
+    padding: 1.5rem 1rem;
+    min-height: 350px;
+    margin-bottom: 1rem;
+  }
+
+  .movie-info__title {
+    font-size: 1.8rem;
+  }
+
+  .movie-info__text {
+    font-size: 0.9rem;
+    padding: 0.6rem 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .movie-info__stats {
+    gap: 0.5rem;
+  }
+
+  .movie-info__rate,
+  .movie-info__author,
+  .movie-info__genre {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  .movie-info__buy-btn {
+    padding: 0.7rem 1.8rem;
+    font-size: 1rem;
+  }
+}
+
+/* Очень маленькие телефоны (до 480px) */
+@media (max-width: 480px) {
+  .movie-info {
+    padding: 1rem 0.8rem;
+    min-height: 280px;
+  }
+
+  .movie-info__title {
+    font-size: 1.4rem;
+  }
+
+  .movie-info__text {
+    font-size: 0.8rem;
+    padding: 0.5rem 0.8rem;
+  }
+
+  .movie-info__rate,
+  .movie-info__author,
+  .movie-info__genre {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.7rem;
+  }
+
+  .movie-info__buy-btn {
+    padding: 0.5rem 1.5rem;
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,1697 @@
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  min-width: 540px;
+  max-width: 680px;
+  max-height: 85vh;
+
+  padding: 2.6rem 2.8rem;
+
+  background: linear-gradient(
+    145deg,
+    rgba(12, 12, 12, 0.95),
+    rgba(18, 18, 18, 0.85)
+  );
+
+  backdrop-filter: blur(18px);
+
+  border-radius: 24px;
+
+  border: 1px solid rgba(245, 197, 24, 0.18);
+
+  box-shadow:
+    0 40px 120px rgba(0, 0, 0, 0.9),
+    inset 0 0 0 1px rgba(245, 197, 24, 0.06);
+
+  color: #fff;
+
+  overflow-y: auto;
+
+  z-index: 2000;
+
+  animation: popupIn 0.25s ease-out;
+}
+
+@keyframes popupIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* scrollbar */
+.popup::-webkit-scrollbar {
+  width: 8px;
+}
+
+.popup::-webkit-scrollbar-thumb {
+  background: linear-gradient(#f5c518, #caa100);
+  border-radius: 10px;
+}
+
+.popup::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* CLOSE */
+.popup-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  color: #fff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+  backdrop-filter: blur(10px);
+}
+
+.popup-close:hover {
+  background: #f5c518;
+  color: #000;
+  transform: rotate(90deg) scale(1.05);
+}
+
+/* SCREEN */
+.screen {
+  text-align: center;
+  color: #f5c518;
+  font-weight: 600;
+  margin: 0.5rem 0 1.5rem;
+  position: relative;
+  letter-spacing: 1px;
+}
+
+.screen::before,
+.screen::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 38%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(245, 197, 24, 0.5),
+    transparent
+  );
+}
+
+.screen::before {
+  left: 0;
+}
+
+.screen::after {
+  right: 0;
+}
+
+/* SEATS */
+.seat-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: px; /* было больше → стало компактнее */
+  margin-bottom: 0; /* 👈 уменьшаем расстояние между рядами */
+}
+
+.seat-row-label {
+  width: 28px;
+  color: rgba(245, 197, 24, 0.85);
+  text-align: center;
+  font-weight: 600;
+}
+
+/* seat */
+.seat {
+  width: 38px;
+  height: 38px;
+
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  color: #fff;
+
+  cursor: pointer;
+
+  transition: all 0.18s ease;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seat:hover {
+  background: rgba(245, 197, 24, 0.18);
+  transform: translateY(-1px);
+}
+
+.seat.selected {
+  background: #f5c518;
+  color: #000;
+  box-shadow: 0 0 14px rgba(245, 197, 24, 0.45);
+  transform: scale(1.08);
+}
+
+/* buttons */
+.popup-next {
+  width: 100%;
+  margin-top: 1rem;
+
+  background: linear-gradient(135deg, #f5c518, #e0b400);
+  color: #000;
+
+  font-weight: 800;
+
+  border-radius: 32px;
+  padding: 13px;
+
+  border: none;
+
+  box-shadow: 0 10px 25px rgba(245, 197, 24, 0.25);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+
+  will-change: transform;
+}
+
+.popup-next:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 35px rgba(245, 197, 24, 0.35);
+}
+
+.popup-back {
+  margin-bottom: 1rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* tickets */
+.tickets {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tickets li {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px;
+  border-radius: 14px;
+
+  transition: 0.2s;
+}
+
+.tickets li:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   COMMON STEP TITLE (3-5)
+========================= */
+.popup p {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.popup-back {
+  margin-bottom: 1rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  padding: 8px 14px;
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.popup-back:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+/* =========================
+   STEP 3 - TICKETS
+========================= */
+.tickets {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.tickets li {
+  list-style: none;
+
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(245, 197, 24, 0.15);
+
+  border-radius: 16px;
+  padding: 14px;
+
+  backdrop-filter: blur(12px);
+
+  transition: 0.2s ease;
+}
+
+.tickets li:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.tickets li p:first-child {
+  font-weight: 700;
+  color: #fff;
+}
+
+.tickets li p:last-child {
+  color: #f5c518;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+/* =========================
+   STEP 4 - FORM
+========================= */
+.popup input {
+  width: 100%;
+
+  margin-top: 10px;
+
+  padding: 12px 14px;
+
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  color: #fff;
+
+  outline: none;
+
+  transition: 0.2s;
+}
+
+.popup input:focus {
+  border-color: #f5c518;
+  box-shadow: 0 0 12px rgba(245, 197, 24, 0.25);
+}
+
+/* =========================
+   STEP 5 - FINAL CHECK
+========================= */
+.popup-step-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #f5c518;
+  margin-bottom: 12px;
+}
+
+.popup-final-block {
+  margin-top: 10px;
+
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(245, 197, 24, 0.2);
+
+  border-radius: 18px;
+  padding: 16px;
+
+  backdrop-filter: blur(14px);
+}
+
+.popup-final-block p {
+  margin: 6px 0;
+}
+
+.popup-final-seats {
+  margin-top: 10px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.popup-total {
+  margin-top: 12px;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  color: #f5c518;
+}
+
+/* FINAL BUTTON (STEP 5) */
+.popup-final-button {
+  width: 100%;
+  margin-top: 12px;
+
+  background: linear-gradient(135deg, #f5c518, #d4a800);
+  color: #000;
+
+  font-weight: 800;
+
+  border-radius: 32px;
+
+  padding: 13px;
+
+  border: none;
+
+  cursor: pointer;
+
+  box-shadow: 0 10px 25px rgba(245, 197, 24, 0.25);
+
+  transition: 0.2s;
+}
+
+.popup-final-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 35px rgba(245, 197, 24, 0.35);
+}
+/* =========================
+   STEP 5 FIX (CINEMA CHECKOUT)
+========================= */
+
+.final-card {
+  margin-top: 12px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.03)
+  );
+
+  border: 1px solid rgba(245, 197, 24, 0.25);
+
+  border-radius: 18px;
+
+  padding: 18px;
+
+  backdrop-filter: blur(16px);
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.final-card p {
+  margin: 6px 0;
+
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.final-card b {
+  color: #f5c518;
+  font-weight: 700;
+}
+
+/* SEATS BLOCK */
+.final-seats {
+  margin-top: 10px;
+
+  padding: 10px;
+
+  border-radius: 12px;
+
+  background: rgba(0, 0, 0, 0.25);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* DIVIDER */
+.final-card hr {
+  border: none;
+  height: 1px;
+
+  background: rgba(245, 197, 24, 0.2);
+
+  margin: 12px 0;
+}
+
+/* TOTAL */
+.final-total {
+  margin-top: 12px;
+
+  font-size: 18px;
+  font-weight: 800;
+
+  color: #f5c518;
+
+  text-align: right;
+}
+
+/* STEP TITLE FIX */
+.step-title {
+  font-size: 20px;
+  font-weight: 700;
+
+  color: #f5c518;
+
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+.error-text {
+  margin-top: 10px;
+  color: #ff4d4d;
+  font-weight: 600;
+  text-align: center;
+
+  background: rgba(255, 0, 0, 0.08);
+  border: 1px solid rgba(255, 77, 77, 0.3);
+
+  padding: 8px;
+  border-radius: 10px;
+
+  animation: shake 0.25s ease;
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.cinema {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ===== LEGEND ===== */
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 10px;
+
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.legend .free {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.legend .selected {
+  background: #f5c518;
+}
+
+/* ===== HALL (как в Яндекс Афише) ===== */
+.hall {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  margin-top: 10px;
+}
+
+/* row wrapper */
+.seat-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* label */
+.seat-row-label {
+  width: 26px;
+  text-align: center;
+
+  color: rgba(245, 197, 24, 0.8);
+  font-weight: 600;
+}
+
+/* seat group (ВАЖНО — как “ряд”) */
+.seat-group {
+  display: flex;
+  gap: 6px;
+
+  padding: 6px 10px;
+
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* ===== SEATS ===== */
+.seat {
+  width: 34px;
+  height: 34px;
+
+  border-radius: 8px;
+
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  color: #fff;
+
+  font-size: 11px;
+
+  cursor: pointer;
+
+  transition: 0.15s ease;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seat:hover {
+  transform: translateY(-1px);
+  background: rgba(245, 197, 24, 0.15);
+}
+
+/* selected */
+.seat.selected {
+  background: #f5c518;
+  color: #000;
+
+  box-shadow: 0 0 12px rgba(245, 197, 24, 0.35);
+  transform: scale(1.08);
+}
+
+/* fake aisle effect (Яндекс стиль) */
+.seat-group::before {
+  content: "";
+  width: 10px;
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(245, 197, 24, 0.15);
+}
+
+.step-number {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #f5c518, #caa100);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: bold;
+  color: #000;
+  box-shadow: 0 0 12px rgba(245, 197, 24, 0.3);
+}
+
+.step-header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -0.3px;
+}
+
+/* Popup Step контейнер */
+.popup-step {
+  animation: fadeInStep 0.3s ease;
+}
+
+@keyframes fadeInStep {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Статистика фильма (badges) */
+.movie-info__stats {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.stat-badge {
+  background: rgba(245, 197, 24, 0.12);
+  border: 1px solid rgba(245, 197, 24, 0.2);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: #f5c518;
+  font-weight: 500;
+  backdrop-filter: blur(4px);
+}
+
+/* Контент фильма */
+.movie-info__content h1 {
+  font-size: 28px;
+  margin: 12px 0 8px;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+
+.movie-info__content p {
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.5;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* Расписание */
+.film-shedule h3 {
+  color: #f5c518;
+  font-size: 16px;
+  margin: 20px 0 12px;
+  font-weight: 600;
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.raspBlock {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(245, 197, 24, 0.15);
+  border-radius: 14px;
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.raspBlock:hover {
+  background: rgba(245, 197, 24, 0.1);
+  transform: translateY(-2px);
+  border-color: rgba(245, 197, 24, 0.4);
+}
+
+.raspBlock.active {
+  background: linear-gradient(135deg, #f5c518, #caa100);
+  border-color: transparent;
+}
+
+.raspBlock.active .date,
+.raspBlock.active .time {
+  color: #000;
+}
+
+.raspBlock .date {
+  display: block;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 4px;
+}
+
+.raspBlock .time {
+  display: block;
+  font-size: 18px;
+  font-weight: bold;
+  color: #f5c518;
+}
+
+/* Выбранная информация о местах */
+.selected-info {
+  text-align: center;
+  margin-top: 20px;
+  padding: 10px;
+  background: rgba(245, 197, 24, 0.08);
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  border: 1px solid rgba(245, 197, 24, 0.15);
+}
+
+.selected-info strong {
+  color: #f5c518;
+  font-size: 18px;
+  margin-left: 5px;
+}
+
+/* Список билетов (tickets-list) */
+.tickets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 350px;
+  overflow-y: auto;
+  margin: 15px 0;
+  padding-right: 5px;
+}
+
+.tickets-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ticket-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.03)
+  );
+  border: 1px solid rgba(245, 197, 24, 0.15);
+  border-radius: 14px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.ticket-card:hover {
+  transform: translateX(4px);
+  border-color: rgba(245, 197, 24, 0.3);
+  background: rgba(245, 197, 24, 0.05);
+}
+
+.ticket-movie {
+  font-weight: 700;
+  color: #fff;
+  font-size: 15px;
+}
+
+.ticket-datetime {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+}
+
+.ticket-seat {
+  color: #f5c518;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.ticket-price {
+  color: #f5c518;
+  font-weight: 700;
+  text-align: right;
+  font-size: 15px;
+}
+
+/* Общая сумма */
+.total-price {
+  text-align: right;
+  font-size: 20px;
+  font-weight: 800;
+  color: #f5c518;
+  margin: 15px 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(245, 197, 24, 0.2);
+}
+
+/* Form group (шаг 4) */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(245, 197, 24, 0.2);
+  border-radius: 12px;
+  color: #fff;
+  font-size: 15px;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: #f5c518;
+  box-shadow: 0 0 12px rgba(245, 197, 24, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.form-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Final card (шаг 5) уже есть, добавим улучшения */
+.final-card {
+  margin-top: 12px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.03)
+  );
+  border: 1px solid rgba(245, 197, 24, 0.25);
+  border-radius: 18px;
+  padding: 18px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.final-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding: 4px 0;
+}
+
+.final-row .label {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+}
+
+.final-row .value {
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.final-seats {
+  margin: 12px 0;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(245, 197, 24, 0.15);
+}
+
+.final-seats .label {
+  display: block;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.seats-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.seat-badge {
+  background: rgba(245, 197, 24, 0.15);
+  border: 1px solid rgba(245, 197, 24, 0.3);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #f5c518;
+  font-weight: 500;
+}
+
+.final-card hr {
+  border: none;
+  height: 1px;
+  background: rgba(245, 197, 24, 0.2);
+  margin: 12px 0;
+}
+
+.final-total {
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #f5c518;
+  text-align: right;
+}
+
+/* Loading state для кнопки */
+.popup-next:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Анимация для ошибки */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+.error-text {
+  margin-top: 12px;
+  color: #ff4d4d;
+  font-weight: 600;
+  text-align: center;
+  background: rgba(255, 77, 77, 0.08);
+  border: 1px solid rgba(255, 77, 77, 0.3);
+  padding: 8px 12px;
+  border-radius: 10px;
+  animation: shake 0.25s ease;
+}
+
+/* Адаптивность */
+@media (max-width: 640px) {
+  .popup {
+    min-width: auto;
+    width: 92%;
+    padding: 1.8rem;
+  }
+
+  .seat {
+    width: 28px;
+    height: 28px;
+    font-size: 10px;
+  }
+
+  .seat-row-label {
+    width: 22px;
+    font-size: 12px;
+  }
+
+  .seat-group {
+    gap: 4px;
+  }
+
+  .schedule-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+
+  .step-header h2 {
+    font-size: 18px;
+  }
+
+  .movie-info__content h1 {
+    font-size: 22px;
+  }
+}
+
+/* Плавное появление контента */
+@keyframes contentFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.popup-step {
+  animation: contentFadeIn 0.3s ease;
+}
+/* ========================================
+   СТИЛИ ДЛЯ ЗАНЯТЫХ МЕСТ И ЛЕГЕНДЫ
+   ======================================== */
+
+/* Легенда (пояснение цветов) */
+.seat-legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin: 15px 0 20px;
+  padding: 10px 16px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 40px;
+  border: 1px solid rgba(245, 197, 24, 0.15);
+  backdrop-filter: blur(4px);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.legend-color {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+/* Свободное место */
+.legend-color.free {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Выбранное место */
+.legend-color.selected {
+  background: #f5c518;
+  box-shadow: 0 0 8px rgba(245, 197, 24, 0.4);
+}
+
+/* Занятое место */
+.legend-color.occupied {
+  background: rgba(220, 53, 69, 0.5);
+  border: 1px solid rgba(220, 53, 69, 0.8);
+}
+
+/* ========================================
+   ЗАНЯТЫЕ МЕСТА В ЗАЛЕ
+   ======================================== */
+
+/* Стиль для занятых мест */
+.seat.occupied {
+  background: rgba(220, 53, 69, 0.4);
+  border: 1px solid rgba(220, 53, 69, 0.6);
+  cursor: not-allowed;
+  opacity: 0.7;
+  transform: none;
+  position: relative;
+}
+
+/* Эффект перечеркивания для занятых мест */
+.seat.occupied::after {
+  content: "✕";
+  position: absolute;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: bold;
+}
+
+.seat.occupied:hover {
+  transform: none;
+  background: rgba(220, 53, 69, 0.5);
+  box-shadow: none;
+}
+
+/* Запрещаем анимацию для занятых мест */
+.seat.occupied:active {
+  transform: none;
+}
+
+/* ========================================
+   ДОПОЛНИТЕЛЬНЫЕ УЛУЧШЕНИЯ
+   ======================================== */
+
+/* Анимация загрузки занятых мест */
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.loading-seats {
+  text-align: center;
+  padding: 20px;
+  color: #f5c518;
+  animation: pulse 1.5s ease infinite;
+}
+
+/* Улучшенный ховер для свободных мест */
+.seat:not(.occupied):not(.selected):hover {
+  background: rgba(245, 197, 24, 0.25);
+  transform: translateY(-2px) scale(1.05);
+  border-color: rgba(245, 197, 24, 0.5);
+}
+
+/* Акцент на выбранных местах */
+.seat.selected {
+  background: #f5c518;
+  color: #000;
+  box-shadow: 0 0 16px rgba(245, 197, 24, 0.5);
+  transform: scale(1.08);
+  border-color: transparent;
+}
+
+/* Индикатор загрузки для зала */
+.hall.loading {
+  position: relative;
+  min-height: 200px;
+}
+
+.hall.loading::before {
+  content: "Загрузка мест...";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #f5c518;
+  font-size: 14px;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 10px 20px;
+  border-radius: 20px;
+  z-index: 10;
+}
+
+/* Статистика занятых мест */
+.seats-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.seats-stats .free-count {
+  color: #4caf50;
+}
+
+.seats-stats .occupied-count {
+  color: #dc3545;
+}
+
+/* Занятые места */
+.seat.occupied {
+  background: rgba(220, 53, 69, 0.4);
+  border: 1px solid rgba(220, 53, 69, 0.6);
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+}
+
+.seat.occupied:hover {
+  transform: none;
+  background: rgba(220, 53, 69, 0.4);
+}
+
+.seat.occupied::after {
+  content: "✕";
+  position: absolute;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+/* Таймер */
+.timer {
+  text-align: center;
+  background: rgba(245, 197, 24, 0.15);
+  border: 1px solid rgba(245, 197, 24, 0.3);
+  padding: 12px;
+  border-radius: 12px;
+  margin: 10px 0 20px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #f5c518;
+  font-family: monospace;
+}
+
+.timer-warning {
+  background: rgba(255, 0, 0, 0.2);
+  border-color: rgba(255, 0, 0, 0.5);
+  color: #ff6b6b;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* ========================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ (ПОЛНАЯ)
+   ======================================== */
+
+/* Планшеты (768px - 1024px) */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .popup {
+    min-width: 500px;
+    max-width: 600px;
+    padding: 2rem;
+  }
+
+  .seat {
+    width: 32px;
+    height: 32px;
+    font-size: 11px;
+  }
+
+  .seat-group {
+    gap: 5px;
+  }
+}
+
+/* Телефоны (до 768px) */
+@media (max-width: 768px) {
+  .popup {
+    min-width: auto;
+    width: 95%;
+    max-width: 95%;
+    max-height: 90vh;
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+
+  .popup-step {
+    padding: 0;
+  }
+
+  /* Шаги */
+  .step-header {
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+  }
+
+  .step-number {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
+
+  .step-header h2 {
+    font-size: 18px;
+  }
+
+  /* Кнопки назад/далее */
+  .popup-back {
+    padding: 6px 12px;
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+
+  .popup-next {
+    padding: 10px;
+    font-size: 14px;
+    margin-top: 16px;
+  }
+
+  /* Статистика фильма */
+  .movie-info__stats {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .stat-badge {
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  .movie-info__content h1 {
+    font-size: 20px;
+    margin: 8px 0 6px;
+  }
+
+  .movie-info__content p {
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+
+  /* Расписание */
+  .film-shedule h3 {
+    font-size: 14px;
+    margin: 16px 0 10px;
+  }
+
+  .schedule-grid {
+    grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+    gap: 8px;
+  }
+
+  .raspBlock {
+    padding: 8px;
+  }
+
+  .raspBlock .date {
+    font-size: 10px;
+  }
+
+  .raspBlock .time {
+    font-size: 14px;
+  }
+
+  /* Зал и места */
+  .screen {
+    font-size: 12px;
+    margin: 0.3rem 0 1rem;
+  }
+
+  .screen::before,
+  .screen::after {
+    width: 30%;
+  }
+
+  .hall {
+    gap: 6px;
+    margin-top: 5px;
+  }
+
+  .seat-row {
+    gap: 6px;
+  }
+
+  .seat-row-label {
+    width: 20px;
+    font-size: 10px;
+  }
+
+  .seat-group {
+    gap: 4px;
+    padding: 4px 6px;
+  }
+
+  .seat {
+    width: 28px;
+    height: 28px;
+    font-size: 9px;
+    border-radius: 6px;
+  }
+
+  .seat.selected {
+    transform: scale(1.05);
+  }
+
+  .seat.occupied::after {
+    font-size: 10px;
+  }
+
+  /* Легенда */
+  .seat-legend {
+    gap: 12px;
+    padding: 6px 12px;
+    margin: 10px 0 15px;
+  }
+
+  .legend-item {
+    font-size: 10px;
+    gap: 5px;
+  }
+
+  .legend-color {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Выбранная информация */
+  .selected-info {
+    margin-top: 12px;
+    padding: 6px;
+    font-size: 12px;
+  }
+
+  .selected-info strong {
+    font-size: 14px;
+  }
+
+  /* Билеты */
+  .tickets-list {
+    max-height: 250px;
+    gap: 8px;
+  }
+
+  .ticket-card {
+    padding: 10px;
+  }
+
+  .ticket-movie {
+    font-size: 13px;
+  }
+
+  .ticket-datetime {
+    font-size: 10px;
+  }
+
+  .ticket-seat {
+    font-size: 11px;
+  }
+
+  .ticket-price {
+    font-size: 13px;
+  }
+
+  .total-price {
+    font-size: 16px;
+    margin: 10px 0;
+    padding-top: 8px;
+  }
+
+  /* Форма */
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .form-group label {
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+
+  .form-input {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  /* Финальная карточка */
+  .final-card {
+    padding: 12px;
+  }
+
+  .final-row {
+    margin-bottom: 6px;
+  }
+
+  .final-row .label,
+  .final-row .value {
+    font-size: 12px;
+  }
+
+  .final-seats {
+    margin: 8px 0;
+    padding: 8px;
+  }
+
+  .seat-badge {
+    padding: 3px 8px;
+    font-size: 10px;
+  }
+
+  .final-total {
+    font-size: 16px;
+    margin-top: 8px;
+  }
+
+  /* Таймер */
+  .timer {
+    padding: 8px;
+    font-size: 16px;
+    margin: 8px 0 16px;
+  }
+
+  /* Ошибки */
+  .error-text {
+    font-size: 12px;
+    padding: 6px 10px;
+    margin-top: 8px;
+  }
+
+  /* Закрытие */
+  .popup-close {
+    width: 32px;
+    height: 32px;
+    top: 10px;
+    right: 10px;
+    font-size: 16px;
+  }
+}
+
+/* Очень маленькие телефоны (до 480px) */
+@media (max-width: 480px) {
+  .popup {
+    width: 98%;
+    padding: 1.2rem;
+    max-height: 92vh;
+  }
+
+  .step-number {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+
+  .step-header h2 {
+    font-size: 16px;
+  }
+
+  .movie-info__content h1 {
+    font-size: 18px;
+  }
+
+  .schedule-grid {
+    grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+    gap: 6px;
+  }
+
+  .raspBlock {
+    padding: 6px;
+  }
+
+  .raspBlock .time {
+    font-size: 12px;
+  }
+
+  .seat {
+    width: 24px;
+    height: 24px;
+    font-size: 8px;
+  }
+
+  .seat-row-label {
+    width: 18px;
+    font-size: 9px;
+  }
+
+  .seat-group {
+    gap: 3px;
+  }
+
+  .seat-legend {
+    gap: 8px;
+    padding: 5px 10px;
+  }
+
+  .legend-item {
+    font-size: 9px;
+  }
+
+  .legend-color {
+    width: 14px;
+    height: 14px;
+  }
+
+  .ticket-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 4px;
+  }
+
+  .ticket-price {
+    text-align: center;
+  }
+
+  .final-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .final-total {
+    text-align: center;
+  }
+
+  .timer {
+    font-size: 14px;
+    padding: 6px;
+  }
+
+  .popup-next {
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  .popup-back {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+}
+
+/* Альбомная ориентация на телефонах */
+@media (max-width: 768px) and (orientation: landscape) {
+  .popup {
+    max-height: 95vh;
+    padding: 1rem;
+  }
+
+  .popup-step {
+    max-height: calc(95vh - 2rem);
+    overflow-y: auto;
+  }
+
+  .hall {
+    gap: 4px;
+  }
+
+  .seat {
+    width: 22px;
+    height: 22px;
+    font-size: 8px;
+  }
+
+  .seat-row-label {
+    width: 16px;
+    font-size: 8px;
+  }
+
+  .tickets-list {
+    max-height: 180px;
+  }
+
+  .schedule-grid {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  }
+}

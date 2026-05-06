@@ -1,0 +1,79 @@
+/* Header.css */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: rgba(26, 26, 26, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid #f5c518;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header__logo {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #f5c518 0%, #ffd700 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 2px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+  .header {
+    padding: 1rem;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .header__search {
+    width: 100%;
+  }
+
+  .header__logo {
+    font-size: 1.8rem;
+  }
+}
+/* ========================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ HEADER
+   ======================================== */
+
+/* Телефоны (до 768px) */
+@media (max-width: 768px) {
+  .header {
+    padding: 0.8rem 1rem;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .header__logo {
+    font-size: 1.4rem;
+  }
+}
+
+/* Очень маленькие телефоны (до 480px) */
+@media (max-width: 480px) {
+  .header {
+    padding: 0.6rem 0.8rem;
+  }
+
+  .header__logo {
+    font-size: 1.2rem;
+  }
+}
+
+/* Альбомная ориентация */
+@media (max-width: 768px) and (orientation: landscape) {
+  .header {
+    padding: 0.5rem 1rem;
+  }
+
+  .header__logo {
+    font-size: 1.3rem;
+  }
+}
